@@ -1,0 +1,17 @@
+{
+    "editor.fontFamily": "'JetBrains Mono', Consolas, 'Courier New', monospace",
+    "editor.fontLigatures": true,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-17",
+            "path": "/Users/yourname/.sdkman/candidates/java/17.0.10-tem",
+        },
+        {
+            "name": "JavaSE-21",
+            "path": "/Users/yourname/.sdkman/candidates/java/21.0.2-tem",
+            "default": true
+        }
+    ],
+    "java.format.settings.url": "https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml",
+    "sonarlint.ls.javaHome": "/Users/yourname/.sdkman/candidates/java/current"
+}

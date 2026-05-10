@@ -1,0 +1,49 @@
+{
+    "name": "uZi Java Stack (Podman/Docker)",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:1": {
+            "installZsh": true,
+            "configureZshAsDefaultShell": true
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                // High-Performance IDE Settings
+                "java.configuration.runtimes": [
+                    {
+                        "name": "JavaSE-17",
+                        "path": "/home/vscode/.sdkman/candidates/java/17.0.10-tem"
+                    },
+                    {
+                        "name": "JavaSE-21",
+                        "path": "/home/vscode/.sdkman/candidates/java/21.0.2-tem",
+                        "default": true
+                    }
+                ],
+                "editor.fontFamily": "'JetBrains Mono', 'Courier New', monospace",
+                "editor.fontLigatures": true,
+                "java.format.settings.url": "https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml",
+                "editor.formatOnSave": true
+            },
+            "extensions": [
+                "redhat.java",
+                "vscjava.vscode-java-debug",
+                "vscjava.vscode-java-test",
+                "vscjava.vscode-maven",
+                "SonarSource.sonarlint-vscode",
+                "shengchen.vscode-checkstyle"
+            ]
+        }
+    },
+    // Required for Podman compatibility (as discussed previously)
+    "runArgs": [
+        "--userns=keep-id"
+    ],
+    "remoteUser": "vscode",
+    // Clean up command when container is destroyed
+    "postStopCommands": "echo 'Container stopped. Artifacts preserved in mapped volumes.'"
+}
