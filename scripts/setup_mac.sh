@@ -90,6 +90,11 @@ done
 
 # Re-enable 'exit on error'
 set -e
+# Force SDKMAN to recognize the tools in the current sub-shell
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+echo "✅ SDKMAN initialized for this session."
+
+
 
 echo "------------------------------------------------"
 echo "✅ Setup Complete."

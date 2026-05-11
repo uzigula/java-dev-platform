@@ -1,36 +1,46 @@
 #!/bin/bash
-
-# Function to ask for confirmation
-confirm() {
-    read -r -p "${1:-Are you sure? [y/N]} " response
-    case "$response" in
-        [yY][eE][sS]|[yY]) 
-            true
-            ;;
-        *)
-            false
-            ;;
-    esac
-}
-
-
 echo "⚠️  Starting Deep Cleanup of Java Build Tools..."
 
-# 1. Initialize SDKMAN if it exists to perform formal uninstalls
+# Initialize SDKMAN so we can use the 'sdk' command
 export SDKMAN_DIR="$HOME/.sdkman"
-if [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]]; then
-    source "$HOME/.sdkman/bin/sdkman-init.sh"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+// Function to confirm user actions
+confirm() {
+    read -r -p "${1:-Are you sure? [y/N]} " response
+    case "$response" in [yY][eE][sS]|[yY]) true ;; *) false ;; esac
+}
+
+# Function to uninstall all versions of a candidate
+uninstall_all_versions() {
+    local candidate=$1
+    echo "🔍 Checking for installed versions of $candidate..."
     
-    echo "📦 Uninstalling binaries via SDKMAN..."
-    # We use '|| true' to prevent the script from stopping if a tool was already removed
-    sdk uninstall maven || true
-    sdk uninstall gradle || true
-    
-    # Uninstall all installed Java versions managed by SDKMAN
-    # This logic finds installed versions and removes them
-    if command -v sdk >/dev/null; then
-        echo "☕ Removing all managed JDKs..."
-        ls "$SDKMAN_DIR/candidates/java" 2>/dev/null | xargs -I {} sdk uninstall java {} || true
+    # Get only the versions marked with '*' or '>' (installed) from sdk list
+    # We use awk to pull the version string from the SDKMAN output
+    versions=$(sdk list "$candidate" | grep -E '(\*|>) ' | awk '{print $NF}')
+
+    if [ -z "$versions" ]; then
+        echo "✅ No installed versions of $candidate found."
+    else
+        for ver in $versions; do
+            echo "🗑️  Uninstalling $candidate $ver..."
+            sdk uninstall "$candidate" "$ver"
+        done
+    fi
+}
+
+if confirm "Do you want to uninstall Maven and Gradle components?"; then
+    uninstall_all_versions "maven"
+    uninstall_all_versions "gradle"
+fi
+
+if [ -d "$HOME/.sdkman" ]; then
+    if confirm "Do you want to completely remove SDKMAN from this Mac?"; then
+        rm -rf "$HOME/.sdkman"
+        # Remove the lines from shell profiles
+        sed -i '' '/sdkman/d' ~/.zshrc ~/.bash_profile 2>/dev/null || true
+        echo "✅ SDKMAN and all components purged."
     fi
 fi
 
