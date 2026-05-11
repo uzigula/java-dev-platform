@@ -1,12 +1,13 @@
 
 # Setting Java development environment
 
-## Running locally in your computer
+the intent of this repository is to provide an automated way to setup your development environment for java applications
+this is still work in progress
 
-### Mac Setup
+## Mac setup
 
 
-Update to Homebrew version 
+before start check if your brew is up to date  
    
 ```bash 
 cd $(brew --repository) && git fetch && git reset --hard origin/master
@@ -15,31 +16,41 @@ brew update
 
 ### How to use
 
-1. Clone this repo 
+1. Clone this repo in your working/projects folder
 
 ```bash
-git clone <this_repo_url> java-infra
+git clone git@github.com:uzigula/java-dev-platform.git java-infra
 cd java-infra
-make mac
-make dev-setup
 ```
+2. run scripts for setting your local env
 
-2. upadte your profile
+```bash
+// setup sdkman, maven, and other dev java tools
+make mac
+// setup podman in your mac, it is required when you start coding your applications
+make dev-setup
 
-    This will check permissions, install Podman, start the VM, and configure VS Code.
+```
+3. update your profile
+
+    This will install sdkman in you bash profile
     ```bash
-    echo '[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"' >> ~/.zshrc
-source ~/.zshrc
+    echo '[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"' >> ~/.zshrc source ~/.zshrc
     ```
 
 ---
-
-### Windows Setup
-
-windows setup working in progress I dont have a windows machine yet
+---
 
 
-## Running you environment using a container to build your Java apps
+## Windows Setup
+
+windows setup is working in progress I dont have a windows machine yet
+
+
+## Devcontainer setup validations
+
+You can user and setup a Devcontainer.json, which you can use it and copy for  your projects
+
 
 - Make sure Podman (or Docker) is running.
   

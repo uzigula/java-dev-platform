@@ -9,6 +9,17 @@
             "configureZshAsDefaultShell": true
         }
     },
+	"forwardPorts": [8080, 5005],
+    "portsAttributes": {
+        "8080": {
+            "label": "Quarkus Web API",
+            "onAutoForward": "notify"
+        },
+        "5005": {
+            "label": "Java Debugger",
+            "onAutoForward": "ignore" 
+        }
+    },
     "customizations": {
         "vscode": {
             "settings": {
@@ -43,7 +54,7 @@
     "runArgs": [
         "--userns=keep-id"
     ],
-    "remoteUser": "vscode",
-    // Clean up command when container is destroyed
-    "postStopCommands": "echo 'Container stopped. Artifacts preserved in mapped volumes.'"
+    "remoteUser": "vscode"
 }
+
+
